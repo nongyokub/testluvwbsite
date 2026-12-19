@@ -1,163 +1,91 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f8f4f1">
-  <title>A Little Note for You ♡</title>
-  <style>
-    :root {
-      --paper: #fffdfb;
-      --bg: #f8f4f1;
-      --ink: #403936;
-      --muted: #9b8d86;
-      --pink: #d99aa4;
-      --pink-dark: #bd7885;
-      --line: #eee5e0;
-      --blue: #eaf0f1;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100vh; padding: 28px 16px;
-      display: grid; place-items: center;
-      background: radial-gradient(circle at 15% 10%, #fff 0, transparent 28%),
-                  radial-gradient(circle at 90% 85%, #f1e5e2 0, transparent 30%), var(--bg);
-      color: var(--ink);
-      font-family: "Noto Sans Thai", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
-    }
-    .page { width: min(100%, 430px); }
-    .topline { display:flex; justify-content:space-between; align-items:center; margin:0 5px 14px; color:var(--muted); font-size:11px; letter-spacing:.18em; text-transform:uppercase; }
-    .lang {
-      border:1px solid var(--line); background:#ffffffb8; color:var(--ink);
-      border-radius:99px; padding:7px 12px; font-size:11px; cursor:pointer;
-    }
-    .card {
-      position:relative; overflow:hidden; background:var(--paper);
-      border:1px solid #f0e8e3; border-radius:28px; padding:24px 22px 25px;
-      box-shadow:0 22px 60px #8b6e5b18, 0 3px 10px #8b6e5b0b;
-      text-align:center;
-    }
-    .tiny { color:var(--pink-dark); font-size:11px; letter-spacing:.22em; text-transform:uppercase; }
-    .art {
-      width:154px; height:154px; margin:15px auto 18px; border-radius:42px;
-      background:linear-gradient(145deg,#f5eeee,#e9eff0); display:grid; place-items:center;
-      position:relative;
-    }
-    .art svg { width:112px; height:112px; }
-    .spark { position:absolute; color:var(--pink); font-size:18px; }
-    .s1 { top:20px; left:24px; } .s2 { right:22px; top:33px; font-size:13px; } .s3 { bottom:18px; right:26px; }
-    h1 { font-family: Georgia, "Noto Serif Thai", serif; font-weight:500; font-size:28px; line-height:1.35; margin:0 0 8px; letter-spacing:-.03em; }
-    .subtitle { color:var(--muted); font-size:13px; line-height:1.8; margin:0 auto 20px; max-width:290px; }
-    .note {
-      text-align:left; background:#f3f6f5; border-radius:17px; padding:14px 16px;
-      margin:10px 0; color:#756d69; font-size:13px; line-height:1.85;
-    }
-    .note strong { display:block; color:#aa7b82; font-size:10px; letter-spacing:.15em; text-transform:uppercase; margin-bottom:3px; font-weight:600; }
-    .reveal {
-      width:100%; margin-top:17px; border:0; border-radius:15px; padding:15px 18px;
-      background:var(--pink); color:white; font-size:14px; letter-spacing:.04em;
-      cursor:pointer; box-shadow:0 8px 18px #d99aa444; transition:.2s ease;
-    }
-    .reveal:hover { background:var(--pink-dark); transform:translateY(-2px); }
-    .secret { display:none; margin-top:16px; padding:17px 14px; border:1px dashed #e7c5ca; border-radius:16px; background:#fff8f8; animation:fade .45s ease; }
-    .secret.show { display:block; }
-    .secret p { margin:0; font-size:14px; line-height:1.9; }
-    .signature { color:var(--pink-dark); font-family:Georgia,serif; font-style:italic; margin-top:10px!important; }
-    footer { text-align:center; color:#b5a7a0; font-size:10px; letter-spacing:.14em; margin-top:17px; }
-    .heart { position:fixed; pointer-events:none; z-index:5; animation:float 2.2s ease-out forwards; color:#d98f9d; }
-    @keyframes float { 0%{transform:translateY(0) scale(.7);opacity:0} 15%{opacity:1} 100%{transform:translateY(-170px) rotate(18deg) scale(1.3);opacity:0} }
-    @keyframes fade { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
-    @media (max-width:380px) { h1{font-size:25px}.card{padding:21px 17px}.art{width:140px;height:140px} }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8f4f1">
+<title>A tiny question for you ♡</title>
+<style>
+:root{--bg:#f8f4f1;--paper:#fffdfb;--ink:#403936;--muted:#9b8d86;--pink:#d99aa4;--pink2:#bd7885;--line:#eee5e0;--sage:#edf1ed}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:28px 16px;display:grid;place-items:center;background:radial-gradient(circle at 15% 10%,#fff 0,transparent 28%),radial-gradient(circle at 90% 85%,#f1e5e2 0,transparent 30%),var(--bg);color:var(--ink);font-family:"Noto Sans Thai",system-ui,sans-serif}
+.page{width:min(100%,430px)}
+.top{display:flex;justify-content:space-between;align-items:center;margin:0 5px 14px;color:var(--muted);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.lang{border:1px solid var(--line);background:#ffffffc9;color:var(--ink);border-radius:99px;padding:7px 12px;font-size:11px;cursor:pointer}
+.card{background:var(--paper);border:1px solid #f0e8e3;border-radius:28px;padding:24px 22px 25px;text-align:center;box-shadow:0 22px 60px #8b6e5b18,0 3px 10px #8b6e5b0b;position:relative;overflow:hidden}
+.eyebrow{color:var(--pink2);font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+.art{width:158px;height:158px;margin:15px auto 18px;border-radius:42px;background:linear-gradient(145deg,#f5eeee,#e9eff0);display:grid;place-items:center;position:relative}
+.art svg{width:132px;height:132px}
+.spark{position:absolute;color:var(--pink);font-size:19px}.s1{top:20px;left:23px}.s2{right:22px;top:31px;font-size:13px}.s3{bottom:18px;right:25px}
+h1{font-family:Georgia,"Noto Serif Thai",serif;font-weight:500;font-size:27px;line-height:1.45;margin:0 0 8px;letter-spacing:-.025em}
+.sub{color:var(--muted);font-size:13px;line-height:1.85;margin:0 auto 19px;max-width:310px}
+.prompt{background:var(--sage);border-radius:16px;padding:15px 14px;margin:12px 0 16px;font-size:14px;line-height:1.8}
+.buttons{display:flex;gap:10px;justify-content:center;position:relative;min-height:52px}
+.choice{border:0;border-radius:14px;padding:14px 22px;min-width:128px;font-size:14px;cursor:pointer;transition:.2s}
+.yes{background:var(--pink);color:white;box-shadow:0 8px 18px #d99aa444}.yes:hover{background:var(--pink2);transform:translateY(-2px)}
+.no{background:#f2eeeb;color:#786d67;border:1px solid var(--line)}
+.result{display:none;margin-top:17px;padding:17px 14px;border:1px dashed #e7c5ca;border-radius:16px;background:#fff8f8;animation:fade .4s ease}
+.result.show{display:block}.result p{font-size:14px;line-height:1.9;margin:0}
+.sig{font-family:Georgia,serif;font-style:italic;color:var(--pink2);margin-top:9px!important}
+.again{border:0;background:transparent;color:var(--muted);font-size:11px;text-decoration:underline;margin-top:13px;cursor:pointer}
+footer{text-align:center;color:#b5a7a0;font-size:10px;letter-spacing:.14em;margin-top:17px}
+.heart{position:fixed;pointer-events:none;z-index:5;animation:float 2.2s ease-out forwards;color:#d98f9d}
+@keyframes float{0%{transform:translateY(0) scale(.7);opacity:0}15%{opacity:1}100%{transform:translateY(-170px) rotate(18deg) scale(1.3);opacity:0}}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:380px){h1{font-size:24px}.card{padding:21px 17px}.art{width:145px;height:145px}}
+</style>
 </head>
 <body>
-  <main class="page">
-    <div class="topline">
-      <span>just for you · ♡</span>
-      <button class="lang" id="langBtn" type="button">EN / TH</button>
-    </div>
-    <section class="card">
-      <div class="tiny" id="eyebrow">a little love letter</div>
-      <div class="art" aria-label="ภาพประกอบกระต่ายน้อย">
-        <span class="spark s1">♡</span><span class="spark s2">✦</span><span class="spark s3">♡</span>
-        <svg viewBox="0 0 120 120" role="img" aria-label="Cute bunny illustration">
-          <path d="M40 43 C22 12 28 2 39 9 C51 17 52 34 53 43" fill="#fff" stroke="#655b58" stroke-width="2.5"/>
-          <path d="M68 42 C70 12 84 4 91 13 C99 24 83 39 77 47" fill="#fff" stroke="#655b58" stroke-width="2.5"/>
-          <ellipse cx="59" cy="65" rx="35" ry="31" fill="#fff" stroke="#655b58" stroke-width="2.5"/>
-          <ellipse cx="59" cy="87" rx="24" ry="15" fill="#e7b85e"/>
-          <circle cx="47" cy="63" r="2.5" fill="#514947"/><circle cx="70" cy="63" r="2.5" fill="#514947"/>
-          <path d="M56 72 Q60 76 64 72" fill="none" stroke="#514947" stroke-width="2" stroke-linecap="round"/>
-          <ellipse cx="39" cy="72" rx="6" ry="3.5" fill="#efb8bd" opacity=".8"/><ellipse cx="79" cy="72" rx="6" ry="3.5" fill="#efb8bd" opacity=".8"/>
-          <path d="M39 94 Q27 102 30 108 Q39 111 47 99 M78 96 Q91 100 88 108 Q79 111 72 100" fill="#fff" stroke="#655b58" stroke-width="2"/>
-        </svg>
-      </div>
-      <h1 id="headline">ดีใจนะที่มีเธออยู่ตรงนี้ ♡</h1>
-      <p class="subtitle" id="subtitle">บางครั้งคำพูดธรรมดา ๆ ก็อยากบอกให้เธอรู้เป็นพิเศษ</p>
-      <div class="note">
-        <strong id="label1">little thought · 01</strong>
-        <span id="message1">ขอบคุณที่ทำให้วันธรรมดาของเรามีความหมายมากขึ้น</span>
-      </div>
-      <div class="note">
-        <strong id="label2">little thought · 02</strong>
-        <span id="message2">ขอให้วันนี้ใจดีกับเธอ เหมือนที่เธอใจดีกับคนรอบข้างเสมอ</span>
-      </div>
-      <button class="reveal" id="revealBtn" type="button">กดอ่านข้อความลับ ♡</button>
-      <div class="secret" id="secret">
-        <p id="secretText">ถ้าเลือกได้อีกกี่ครั้ง เราก็ยังอยากมีเธออยู่ในทุก ๆ วัน</p>
-        <p class="signature" id="signature">with love, always ♡</p>
-      </div>
-    </section>
-    <footer>MADE WITH A LITTLE LOVE · 2026</footer>
-  </main>
-  <script>
-    const copy = {
-      th: {
-        eyebrow:"a little love letter", headline:"ดีใจนะที่มีเธออยู่ตรงนี้ ♡",
-        subtitle:"บางครั้งคำพูดธรรมดา ๆ ก็อยากบอกให้เธอรู้เป็นพิเศษ",
-        label1:"ความในใจ · 01", message1:"ขอบคุณที่ทำให้วันธรรมดาของเรามีความหมายมากขึ้น",
-        label2:"ความในใจ · 02", message2:"ขอให้วันนี้ใจดีกับเธอ เหมือนที่เธอใจดีกับคนรอบข้างเสมอ",
-        button:"กดอ่านข้อความลับ ♡", secret:"ถ้าเลือกได้อีกกี่ครั้ง เราก็ยังอยากมีเธออยู่ในทุก ๆ วัน",
-        signature:"ด้วยรักเสมอ ♡", toggle:"EN / TH"
-      },
-      en: {
-        eyebrow:"a little love letter", headline:"I'm so glad you're here ♡",
-        subtitle:"Just a few simple words I wanted you to know.",
-        label1:"A little thought · 01", message1:"Thank you for making ordinary days feel a little more special.",
-        label2:"A little thought · 02", message2:"I hope today is gentle with you, just as you are gentle with everyone around you.",
-        button:"Open your little surprise ♡", secret:"If I could choose all over again, I'd still want you in every one of my days.",
-        signature:"with love, always ♡", toggle:"TH / EN"
-      }
-    };
-    let language = "th";
-    const ids = ["eyebrow","headline","subtitle","label1","message1","label2","message2","revealBtn"];
-    function setLanguage() {
-      const c = copy[language];
-      ids.forEach(id => {
-        if (id === "revealBtn") document.getElementById(id).textContent = c.button;
-        else document.getElementById(id).textContent = c[id];
-      });
-      document.getElementById("secretText").textContent = c.secret;
-      document.getElementById("signature").textContent = c.signature;
-      document.getElementById("langBtn").textContent = c.toggle;
-      document.documentElement.lang = language;
-    }
-    document.getElementById("langBtn").addEventListener("click", () => {
-      language = language === "th" ? "en" : "th";
-      setLanguage();
-    });
-    document.getElementById("revealBtn").addEventListener("click", () => {
-      document.getElementById("secret").classList.toggle("show");
-      for (let i=0; i<9; i++) {
-        const heart = document.createElement("span");
-        heart.className = "heart";
-        heart.textContent = Math.random() > .5 ? "♡" : "♥";
-        heart.style.left = (42 + Math.random()*16) + "vw";
-        heart.style.top = (58 + Math.random()*12) + "vh";
-        heart.style.fontSize = (14 + Math.random()*16) + "px";
-        document.body.appendChild(heart);
-        setTimeout(() => heart.remove(), 2300);
-      }
-    });
-  </script>
+<main class="page">
+ <div class="top"><span>just for you · ♡</span><button class="lang" id="lang">EN / TH</button></div>
+ <section class="card">
+  <div class="eyebrow" id="eyebrow">a tiny question</div>
+  <div class="art">
+   <span class="spark s1">♡</span><span class="spark s2">✦</span><span class="spark s3">♡</span>
+   <!-- Original, simple corgi illustration -->
+   <svg viewBox="0 0 140 140" role="img" aria-label="Cute corgi illustration">
+    <path d="M32 54 Q17 24 31 18 Q48 18 52 48Z" fill="#c9874e" stroke="#76543f" stroke-width="2.2"/>
+    <path d="M88 48 Q94 18 111 21 Q124 30 105 58Z" fill="#c9874e" stroke="#76543f" stroke-width="2.2"/>
+    <path d="M34 49 Q32 28 40 28 L48 51Z M96 49 Q103 29 112 31 L104 53Z" fill="#f2b9b2"/>
+    <path d="M28 66 Q30 43 70 42 Q110 43 112 68 L108 94 Q102 119 70 119 Q38 119 31 94Z" fill="#d99a5d" stroke="#76543f" stroke-width="2.4"/>
+    <path d="M43 79 Q44 57 70 57 Q96 57 97 80 Q97 106 70 109 Q43 106 43 79Z" fill="#fff7eb"/>
+    <path d="M36 63 Q47 50 61 52 L55 68 Q43 72 36 63Z M79 52 Q95 49 105 63 Q97 72 85 68Z" fill="#fff7eb"/>
+    <circle cx="57" cy="78" r="3" fill="#493c36"/><circle cx="83" cy="78" r="3" fill="#493c36"/>
+    <ellipse cx="70" cy="88" rx="5" ry="3.5" fill="#493c36"/>
+    <path d="M70 91 Q65 99 59 94 M70 91 Q75 99 81 94" fill="none" stroke="#493c36" stroke-width="1.8" stroke-linecap="round"/>
+    <ellipse cx="48" cy="89" rx="6" ry="3.5" fill="#efb8bd" opacity=".75"/><ellipse cx="92" cy="89" rx="6" ry="3.5" fill="#efb8bd" opacity=".75"/>
+    <path d="M48 111 Q42 121 31 117 Q28 112 36 105 M91 111 Q98 121 109 117 Q112 112 104 105" fill="#fff7eb" stroke="#76543f" stroke-width="2"/>
+    <path d="M55 109 Q70 115 85 109" fill="none" stroke="#76543f" stroke-width="2"/>
+   </svg>
+  </div>
+  <h1 id="headline">มีเรื่องอยากถามเธอหน่อย ♡</h1>
+  <p class="sub" id="subtitle">เราเตรียมคำถามเล็ก ๆ มาให้ ลองตอบตามความรู้สึกจริง ๆ นะ</p>
+  <div class="prompt" id="question">เธอแอบใจเต้นเวลาเห็นชื่อเราขึ้นแจ้งเตือนบ้างไหม?</div>
+  <div class="buttons">
+   <button class="choice yes" id="yes">มีสิ ♡</button>
+   <button class="choice no" id="no">ไม่เลย</button>
+  </div>
+  <div class="result" id="result">
+   <p id="resultText">งั้นเราขอแอบดีใจได้ไหม เพราะเราเองก็ยิ้มทุกครั้งที่ได้คุยกับเธอ ♡</p>
+   <p class="sig" id="signature">maybe this is the beginning.</p>
+  </div>
+  <button class="again" id="again">เริ่มใหม่อีกครั้ง</button>
+ </section>
+ <footer>MADE WITH A LITTLE COURAGE · 2026</footer>
+</main>
+<script>
+const text={
+ th:{eyebrow:"a tiny question",headline:"มีเรื่องอยากถามเธอหน่อย ♡",subtitle:"เราเตรียมคำถามเล็ก ๆ มาให้ ลองตอบตามความรู้สึกจริง ๆ นะ",question:"เธอแอบใจเต้นเวลาเห็นชื่อเราขึ้นแจ้งเตือนบ้างไหม?",yes:"มีสิ ♡",no:"ไม่เลย",result:"งั้นเราขอแอบดีใจได้ไหม เพราะเราเองก็ยิ้มทุกครั้งที่ได้คุยกับเธอ ♡",signature:"หรือว่านี่จะเป็นจุดเริ่มต้นนะ",again:"เริ่มใหม่อีกครั้ง",noMsg:"ไม่เป็นไรเลย แค่ได้ถามก็เขินจะแย่แล้ว ♡"},
+ en:{eyebrow:"a tiny question",headline:"Can I ask you something? ♡",subtitle:"I made a little question for you. Just answer honestly.",question:"Do you ever get butterflies when my name pops up?",yes:"A little ♡",no:"Not really",result:"Can I be a little happy? I smile every time I get to talk to you. ♡",signature:"maybe this is the beginning.",again:"Start over",noMsg:"That's okay. I was already nervous just asking. ♡"}
+};
+let lang="th";
+function setLang(){const t=text[lang];for(const id of ["eyebrow","headline","subtitle","question","yes","no","signature","again"])document.getElementById(id).textContent=t[id];document.getElementById("resultText").textContent=t.result;document.documentElement.lang=lang;document.getElementById("lang").textContent=lang==="th"?"EN / TH":"TH / EN";}
+function hearts(){for(let i=0;i<12;i++){const h=document.createElement("span");h.className="heart";h.textContent=Math.random()>.5?"♡":"♥";h.style.left=(38+Math.random()*24)+"vw";h.style.top=(58+Math.random()*15)+"vh";h.style.fontSize=(14+Math.random()*16)+"px";document.body.appendChild(h);setTimeout(()=>h.remove(),2300);}}
+document.getElementById("lang").onclick=()=>{lang=lang==="th"?"en":"th";setLang();};
+document.getElementById("yes").onclick=()=>{document.getElementById("result").classList.add("show");document.getElementById("resultText").textContent=text[lang].result;hearts();};
+document.getElementById("no").onclick=()=>{document.getElementById("result").classList.add("show");document.getElementById("resultText").textContent=text[lang].noMsg;};
+document.getElementById("again").onclick=()=>document.getElementById("result").classList.remove("show");
+setLang();
+</script>
 </body>
 </html>
