@@ -1,91 +1,128 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="th">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f8f4f1">
-<title>A tiny question for you ♡</title>
-<style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f4f1">
+  <title>มีเรื่องรบกวนเธอหน่อย ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;700&display=swap" rel="stylesheet">
+  <style>
 :root{--bg:#f8f4f1;--paper:#fffdfb;--ink:#403936;--muted:#9b8d86;--pink:#d99aa4;--pink2:#bd7885;--line:#eee5e0;--sage:#edf1ed}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;padding:28px 16px;display:grid;place-items:center;background:radial-gradient(circle at 15% 10%,#fff 0,transparent 28%),radial-gradient(circle at 90% 85%,#f1e5e2 0,transparent 30%),var(--bg);color:var(--ink);font-family:"Noto Sans Thai",system-ui,sans-serif}
-.page{width:min(100%,430px)}
-.top{display:flex;justify-content:space-between;align-items:center;margin:0 5px 14px;color:var(--muted);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
-.lang{border:1px solid var(--line);background:#ffffffc9;color:var(--ink);border-radius:99px;padding:7px 12px;font-size:11px;cursor:pointer}
-.card{background:var(--paper);border:1px solid #f0e8e3;border-radius:28px;padding:24px 22px 25px;text-align:center;box-shadow:0 22px 60px #8b6e5b18,0 3px 10px #8b6e5b0b;position:relative;overflow:hidden}
-.eyebrow{color:var(--pink2);font-size:11px;letter-spacing:.22em;text-transform:uppercase}
-.art{width:158px;height:158px;margin:15px auto 18px;border-radius:42px;background:linear-gradient(145deg,#f5eeee,#e9eff0);display:grid;place-items:center;position:relative}
-.art svg{width:132px;height:132px}
+body{margin:0;min-height:100vh;padding:28px 16px;display:grid;place-items:center;background:radial-gradient(circle at 15% 10%,#fff 0,transparent 28%),radial-gradient(circle at 90% 85%,#f1e5e2 0,transparent 30%),var(--bg);color:var(--ink);font-family:"Mali","Noto Sans Thai",system-ui,sans-serif;overflow-x:hidden}
+.bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.bg i{position:absolute;font-style:normal;bottom:-60px;opacity:0;animation:rise linear infinite;will-change:transform}
+.bg .cloud{position:absolute;opacity:.7;animation:drift linear infinite;width:120px;height:40px;background:#fff;border-radius:40px}
+.bg .cloud:before,.bg .cloud:after{content:"";position:absolute;background:#fff;border-radius:50%}
+.bg .cloud:before{width:55px;height:55px;left:18px;top:-26px}.bg .cloud:after{width:42px;height:42px;right:18px;top:-18px}
+.bg .tw{bottom:auto;animation:twinkle 3s ease-in-out infinite}
+@keyframes rise{0%{transform:translate(0,0) rotate(-10deg) scale(.7);opacity:0}12%{opacity:.75}50%{transform:translate(18px,-55vh) rotate(10deg) scale(1)}100%{transform:translate(-14px,-115vh) rotate(-8deg) scale(1.15);opacity:0}}
+@keyframes drift{from{transform:translateX(-200px)}to{transform:translateX(calc(100vw + 200px))}}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.9;transform:scale(1.2)}}
+@media(prefers-reduced-motion:reduce){.bg *{animation:none!important}}
+.page{width:min(100%,430px);position:relative;z-index:1}
+.top{display:flex;justify-content:space-between;align-items:center;margin:0 5px 14px;color:var(--muted);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.card{background:var(--paper);border:1px solid #f0e8e3;border-radius:28px;padding:26px 22px 28px;text-align:center;box-shadow:0 22px 60px #8b6e5b18,0 3px 10px #8b6e5b0b;position:relative;overflow:hidden}
+.art{width:170px;height:170px;margin:4px auto 18px;border-radius:42px;background:linear-gradient(145deg,#f5eeee,#e9eff0);display:grid;place-items:center;position:relative}
+.art .pic{width:100%;height:100%;object-fit:cover;border-radius:42px;position:absolute;inset:0}
+.art svg{width:146px;height:146px}
 .spark{position:absolute;color:var(--pink);font-size:19px}.s1{top:20px;left:23px}.s2{right:22px;top:31px;font-size:13px}.s3{bottom:18px;right:25px}
-h1{font-family:Georgia,"Noto Serif Thai",serif;font-weight:500;font-size:27px;line-height:1.45;margin:0 0 8px;letter-spacing:-.025em}
-.sub{color:var(--muted);font-size:13px;line-height:1.85;margin:0 auto 19px;max-width:310px}
-.prompt{background:var(--sage);border-radius:16px;padding:15px 14px;margin:12px 0 16px;font-size:14px;line-height:1.8}
-.buttons{display:flex;gap:10px;justify-content:center;position:relative;min-height:52px}
-.choice{border:0;border-radius:14px;padding:14px 22px;min-width:128px;font-size:14px;cursor:pointer;transition:.2s}
-.yes{background:var(--pink);color:white;box-shadow:0 8px 18px #d99aa444}.yes:hover{background:var(--pink2);transform:translateY(-2px)}
+h1{font-family:"Mali","Noto Sans Thai",sans-serif;font-weight:700;font-size:30px;line-height:1.5;margin:0 0 14px;color:var(--ink)}
+h1 .l2{color:var(--pink2)}
+.buttons{display:flex;gap:10px;justify-content:center;position:relative;min-height:56px;align-items:center;flex-wrap:wrap}
+.choice{border:0;border-radius:16px;padding:14px 22px;min-width:132px;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:background .2s,transform .2s}
+.yes{background:var(--pink);color:#fff;box-shadow:0 8px 18px #d99aa444}.yes:hover{background:var(--pink2);transform:translateY(-2px)}
 .no{background:#f2eeeb;color:#786d67;border:1px solid var(--line)}
-.result{display:none;margin-top:17px;padding:17px 14px;border:1px dashed #e7c5ca;border-radius:16px;background:#fff8f8;animation:fade .4s ease}
-.result.show{display:block}.result p{font-size:14px;line-height:1.9;margin:0}
-.sig{font-family:Georgia,serif;font-style:italic;color:var(--pink2);margin-top:9px!important}
-.again{border:0;background:transparent;color:var(--muted);font-size:11px;text-decoration:underline;margin-top:13px;cursor:pointer}
-footer{text-align:center;color:#b5a7a0;font-size:10px;letter-spacing:.14em;margin-top:17px}
+.no.away{position:fixed;z-index:4;transition:left .25s ease,top .25s ease}
+.msg{min-height:26px;margin:14px 0 0;color:var(--pink2);font-size:15px;font-weight:700}
+.hidden{display:none!important}
+.done{display:none;animation:fade .5s ease}.done.show{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .heart{position:fixed;pointer-events:none;z-index:5;animation:float 2.2s ease-out forwards;color:#d98f9d}
 @keyframes float{0%{transform:translateY(0) scale(.7);opacity:0}15%{opacity:1}100%{transform:translateY(-170px) rotate(18deg) scale(1.3);opacity:0}}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:380px){h1{font-size:24px}.card{padding:21px 17px}.art{width:145px;height:145px}}
-</style>
+footer{text-align:center;color:#b5a7a0;font-size:11px;letter-spacing:.14em;margin-top:17px}
+@media(max-width:380px){h1{font-size:26px}.card{padding:21px 17px}.art{width:150px;height:150px}}
+  </style>
 </head>
 <body>
-<main class="page">
- <div class="top"><span>just for you · ♡</span><button class="lang" id="lang">EN / TH</button></div>
- <section class="card">
-  <div class="eyebrow" id="eyebrow">a tiny question</div>
-  <div class="art">
-   <span class="spark s1">♡</span><span class="spark s2">✦</span><span class="spark s3">♡</span>
-   <!-- Original, simple corgi illustration -->
-   <svg viewBox="0 0 140 140" role="img" aria-label="Cute corgi illustration">
-    <path d="M32 54 Q17 24 31 18 Q48 18 52 48Z" fill="#c9874e" stroke="#76543f" stroke-width="2.2"/>
-    <path d="M88 48 Q94 18 111 21 Q124 30 105 58Z" fill="#c9874e" stroke="#76543f" stroke-width="2.2"/>
-    <path d="M34 49 Q32 28 40 28 L48 51Z M96 49 Q103 29 112 31 L104 53Z" fill="#f2b9b2"/>
-    <path d="M28 66 Q30 43 70 42 Q110 43 112 68 L108 94 Q102 119 70 119 Q38 119 31 94Z" fill="#d99a5d" stroke="#76543f" stroke-width="2.4"/>
-    <path d="M43 79 Q44 57 70 57 Q96 57 97 80 Q97 106 70 109 Q43 106 43 79Z" fill="#fff7eb"/>
-    <path d="M36 63 Q47 50 61 52 L55 68 Q43 72 36 63Z M79 52 Q95 49 105 63 Q97 72 85 68Z" fill="#fff7eb"/>
-    <circle cx="57" cy="78" r="3" fill="#493c36"/><circle cx="83" cy="78" r="3" fill="#493c36"/>
-    <ellipse cx="70" cy="88" rx="5" ry="3.5" fill="#493c36"/>
-    <path d="M70 91 Q65 99 59 94 M70 91 Q75 99 81 94" fill="none" stroke="#493c36" stroke-width="1.8" stroke-linecap="round"/>
-    <ellipse cx="48" cy="89" rx="6" ry="3.5" fill="#efb8bd" opacity=".75"/><ellipse cx="92" cy="89" rx="6" ry="3.5" fill="#efb8bd" opacity=".75"/>
-    <path d="M48 111 Q42 121 31 117 Q28 112 36 105 M91 111 Q98 121 109 117 Q112 112 104 105" fill="#fff7eb" stroke="#76543f" stroke-width="2"/>
-    <path d="M55 109 Q70 115 85 109" fill="none" stroke="#76543f" stroke-width="2"/>
-   </svg>
-  </div>
-  <h1 id="headline">มีเรื่องอยากถามเธอหน่อย ♡</h1>
-  <p class="sub" id="subtitle">เราเตรียมคำถามเล็ก ๆ มาให้ ลองตอบตามความรู้สึกจริง ๆ นะ</p>
-  <div class="prompt" id="question">เธอแอบใจเต้นเวลาเห็นชื่อเราขึ้นแจ้งเตือนบ้างไหม?</div>
-  <div class="buttons">
-   <button class="choice yes" id="yes">มีสิ ♡</button>
-   <button class="choice no" id="no">ไม่เลย</button>
-  </div>
-  <div class="result" id="result">
-   <p id="resultText">งั้นเราขอแอบดีใจได้ไหม เพราะเราเองก็ยิ้มทุกครั้งที่ได้คุยกับเธอ ♡</p>
-   <p class="sig" id="signature">maybe this is the beginning.</p>
-  </div>
-  <button class="again" id="again">เริ่มใหม่อีกครั้ง</button>
- </section>
- <footer>MADE WITH A LITTLE COURAGE · 2026</footer>
-</main>
+  <div class="bg" id="bg" aria-hidden="true"></div>
+  <main class="page">
+    <div class="top"><span>just for you · ♡</span></div>
+    <section class="card">
+      <div class="art" id="art">
+        <span class="spark s1">♡</span><span class="spark s2">✦</span><span class="spark s3">♡</span>
+        <svg viewBox="0 0 140 140" role="img" aria-label="น้องคอร์กี้">
+          <path d="M32 54 Q17 24 31 18 Q48 18 52 48Z" fill="#c9874e" stroke="#76543f" stroke-width="2.2"/>
+          <path d="M88 48 Q94 18 111 21 Q124 30 105 58Z" fill="#c9874e" stroke="#76543f" stroke-width="2.2"/>
+          <path d="M34 49 Q32 28 40 28 L48 51Z M96 49 Q103 29 112 31 L104 53Z" fill="#f2b9b2"/>
+          <path d="M28 66 Q30 43 70 42 Q110 43 112 68 L108 94 Q102 119 70 119 Q38 119 31 94Z" fill="#d99a5d" stroke="#76543f" stroke-width="2.4"/>
+          <path d="M43 79 Q44 57 70 57 Q96 57 97 80 Q97 106 70 109 Q43 106 43 79Z" fill="#fff7eb"/>
+          <path d="M36 63 Q47 50 61 52 L55 68 Q43 72 36 63Z M79 52 Q95 49 105 63 Q97 72 85 68Z" fill="#fff7eb"/>
+          <circle cx="57" cy="78" r="3" fill="#493c36"/><circle cx="83" cy="78" r="3" fill="#493c36"/>
+          <ellipse cx="70" cy="88" rx="5" ry="3.5" fill="#493c36"/>
+          <path d="M70 91 Q65 99 59 94 M70 91 Q75 99 81 94" fill="none" stroke="#493c36" stroke-width="1.8" stroke-linecap="round"/>
+          <ellipse cx="48" cy="89" rx="6" ry="3.5" fill="#efb8bd" opacity=".75"/><ellipse cx="92" cy="89" rx="6" ry="3.5" fill="#efb8bd" opacity=".75"/>
+          <path d="M48 111 Q42 121 31 117 Q28 112 36 105 M91 111 Q98 121 109 117 Q112 112 104 105" fill="#fff7eb" stroke="#76543f" stroke-width="2"/>
+          <path d="M55 109 Q70 115 85 109" fill="none" stroke="#76543f" stroke-width="2"/>
+        </svg>
+      </div>
+      <div id="ask">
+        <h1>มีเรื่องรบกวนเธอหน่อย<br><span class="l2">ขอจีบเธอได้ไหม ♡</span></h1>
+        <div class="buttons" id="buttons">
+          <button class="choice yes" id="yes">จีบได้สิ ♡</button>
+          <button class="choice no" id="no">ไม่ให้จีบ</button>
+        </div>
+        <p class="msg" id="msg"></p>
+      </div>
+      <div class="done" id="done">
+        <h1>เย้ ! งั้นขอชวนไปเลี้ยงขนมเลยได้มั้ยยย ♡</h1>
+      </div>
+    </section>
+    <footer>MADE WITH A LITTLE COURAGE · 2026</footer>
+  </main>
 <script>
-const text={
- th:{eyebrow:"a tiny question",headline:"มีเรื่องอยากถามเธอหน่อย ♡",subtitle:"เราเตรียมคำถามเล็ก ๆ มาให้ ลองตอบตามความรู้สึกจริง ๆ นะ",question:"เธอแอบใจเต้นเวลาเห็นชื่อเราขึ้นแจ้งเตือนบ้างไหม?",yes:"มีสิ ♡",no:"ไม่เลย",result:"งั้นเราขอแอบดีใจได้ไหม เพราะเราเองก็ยิ้มทุกครั้งที่ได้คุยกับเธอ ♡",signature:"หรือว่านี่จะเป็นจุดเริ่มต้นนะ",again:"เริ่มใหม่อีกครั้ง",noMsg:"ไม่เป็นไรเลย แค่ได้ถามก็เขินจะแย่แล้ว ♡"},
- en:{eyebrow:"a tiny question",headline:"Can I ask you something? ♡",subtitle:"I made a little question for you. Just answer honestly.",question:"Do you ever get butterflies when my name pops up?",yes:"A little ♡",no:"Not really",result:"Can I be a little happy? I smile every time I get to talk to you. ♡",signature:"maybe this is the beginning.",again:"Start over",noMsg:"That's okay. I was already nervous just asking. ♡"}
+/* ✏️ ข้อความที่แก้ได้ */
+const msgs=["เอ๊ะกดผิดรึเปล่า","ไม่ให้จริงหรอออ","ปุ่มนี้เสียแล้วลองกดใหม่อีกทีซิ","ฮันแน่ !","ขอจีบเถอะนะ นะ นะ นะ"];
+let noCount=0;
+const $=id=>document.getElementById(id);
+const noBtn=$("no"), buttons=$("buttons");
+
+/* ปุ่ม "ไม่ให้จีบ" หนีไปอีกที่แบบสุ่ม (อยู่ในกรอบการ์ด) */
+function runAway(){
+  const r=buttons.getBoundingClientRect(), b=noBtn.getBoundingClientRect();
+  const pad=8, maxX=Math.max(pad,window.innerWidth-b.width-pad), maxY=Math.max(pad,window.innerHeight-b.height-pad);
+  let x,y,tries=0;
+  do{ x=pad+Math.random()*maxX; y=pad+Math.random()*maxY; tries++; }
+  while(Math.abs(x-r.left)<120 && Math.abs(y-r.top)<80 && tries<20);
+  noBtn.classList.add("away");
+  noBtn.style.left=x+"px"; noBtn.style.top=y+"px";
+}
+noBtn.addEventListener("mouseenter",()=>{ if(noCount>0) runAway(); });
+noBtn.addEventListener("click",()=>{
+  noCount++;
+  $("msg").textContent=msgs[Math.min(noCount-1,msgs.length-1)];
+  runAway();
+});
+
+/* ปุ่ม "จีบได้สิ" แสดงรูปน้องหมา */
+$("yes").onclick=()=>{
+  $("ask").classList.add("hidden");
+  $("done").classList.add("show");
+  $("art").innerHTML=`<span class="spark s1">♡</span><span class="spark s3">♡</span><img class="pic" src="corgi.jpg" alt="น้องหมาสวมหมวกยีนส์ถือดอกไม้เหลือง">`;
+  hearts();
 };
-let lang="th";
-function setLang(){const t=text[lang];for(const id of ["eyebrow","headline","subtitle","question","yes","no","signature","again"])document.getElementById(id).textContent=t[id];document.getElementById("resultText").textContent=t.result;document.documentElement.lang=lang;document.getElementById("lang").textContent=lang==="th"?"EN / TH":"TH / EN";}
+
 function hearts(){for(let i=0;i<12;i++){const h=document.createElement("span");h.className="heart";h.textContent=Math.random()>.5?"♡":"♥";h.style.left=(38+Math.random()*24)+"vw";h.style.top=(58+Math.random()*15)+"vh";h.style.fontSize=(14+Math.random()*16)+"px";document.body.appendChild(h);setTimeout(()=>h.remove(),2300);}}
-document.getElementById("lang").onclick=()=>{lang=lang==="th"?"en":"th";setLang();};
-document.getElementById("yes").onclick=()=>{document.getElementById("result").classList.add("show");document.getElementById("resultText").textContent=text[lang].result;hearts();};
-document.getElementById("no").onclick=()=>{document.getElementById("result").classList.add("show");document.getElementById("resultText").textContent=text[lang].noMsg;};
-document.getElementById("again").onclick=()=>document.getElementById("result").classList.remove("show");
-setLang();
+
+/* พื้นหลังเคลื่อนไหว */
+(function(){const bg=$("bg"),R=(a,b)=>a+Math.random()*(b-a);
+const sym=["♡","♥","✦","🐾","✧"],col=["#d99aa4","#e8b4bc","#c9a27a","#b9c9b9","#f0c9a0"];
+for(let i=0;i<22;i++){const e=document.createElement("i");e.textContent=sym[i%sym.length];e.style.left=R(2,96)+"vw";e.style.fontSize=R(14,30)+"px";e.style.color=col[i%col.length];e.style.animationDuration=R(9,18)+"s";e.style.animationDelay=(-R(0,18))+"s";bg.appendChild(e);}
+for(let i=0;i<14;i++){const e=document.createElement("i");e.className="tw";e.textContent="✦";e.style.left=R(0,98)+"vw";e.style.top=R(0,95)+"vh";e.style.fontSize=R(8,16)+"px";e.style.color="#e3b9c0";e.style.animationDelay=(-R(0,3))+"s";bg.appendChild(e);}
+for(let i=0;i<3;i++){const c=document.createElement("div");c.className="cloud";c.style.top=R(4,60)+"vh";c.style.transform="scale("+R(.7,1.3)+")";c.style.animationDuration=R(40,70)+"s";c.style.animationDelay=(-R(0,50))+"s";bg.appendChild(c);}
+})();
 </script>
 </body>
 </html>
