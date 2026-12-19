@@ -44,14 +44,42 @@ h1 .l2{color:var(--pink2)}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .heart{position:fixed;pointer-events:none;z-index:5;animation:float 2.2s ease-out forwards;color:#d98f9d}
 @keyframes float{0%{transform:translateY(0) scale(.7);opacity:0}15%{opacity:1}100%{transform:translateY(-170px) rotate(18deg) scale(1.3);opacity:0}}
-@media(max-width:480px){h1{font-size:27px}.card{padding:30px 20px 34px}.art{width:200px;height:200px;border-radius:48px}.art .pic{border-radius:48px}.art svg{width:170px;height:170px}.choice{font-size:17px;min-width:132px;padding:14px 20px}}
+
+.intro{padding:40px 28px 44px}
+.intro h2{font-family:inherit;font-size:28px;line-height:1.5;margin:0 0 6px;color:var(--ink)}
+.intro p{margin:0;color:var(--muted);font-size:16px}
+.env{position:relative;width:250px;height:170px;margin:34px auto 30px;cursor:pointer;border:0;padding:0;background:none;display:block;animation:bob 2.6s ease-in-out infinite}
+.env.open{animation:none}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-8px) rotate(1.5deg)}}
+.env .back{position:absolute;inset:0;background:#ecc9c6;border-radius:14px;box-shadow:0 14px 30px #8b6e5b22}
+.env .letter{position:absolute;left:16px;right:16px;top:12px;height:140px;background:#fff;border-radius:8px;display:grid;place-items:center;font-size:44px;color:var(--pink);transition:transform .9s ease .45s;z-index:2}
+.env .front{position:absolute;inset:0;background:#e3b2b0;border-radius:14px;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:3}
+.env .flap{position:absolute;left:0;right:0;top:0;height:100px;background:#d99aa4;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:14px 14px 0 0;transform-origin:top;transition:transform .6s ease;z-index:4}
+.env .seal{position:absolute;left:50%;top:78px;width:42px;height:42px;margin-left:-21px;border-radius:50%;background:#bd7885;color:#fff;display:grid;place-items:center;font-size:22px;z-index:5;box-shadow:0 4px 10px #bd788566;transition:opacity .3s}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.env.open .seal{opacity:0}
+.env.open .letter{transform:translateY(-78px)}
+.fadeout{opacity:0;transform:translateY(-10px);transition:opacity .6s,transform .6s}
+.fadein{animation:fade .6s ease}
+.hint{display:block;margin-top:6px;font-size:15px;color:var(--pink2);font-weight:700}
+@media(max-width:480px){.env{width:220px;height:150px}.env .flap{height:88px}.env .seal{top:68px}.intro h2{font-size:24px}h1{font-size:27px}.card{padding:30px 20px 34px}.art{width:200px;height:200px;border-radius:48px}.art .pic{border-radius:48px}.art svg{width:170px;height:170px}.choice{font-size:17px;min-width:132px;padding:14px 20px}}
 </style>
 </head>
 <body>
 <div class="bg" id="bg" aria-hidden="true"></div>
 <main class="page">
   <div class="top"><span>just for you · ♡</span></div>
-  <section class="card">
+
+  <section class="card intro" id="intro">
+    <h2>มีจดหมายส่งมาถึงเธอ ♡</h2>
+    <p>จากใครสักคนที่แอบมีเรื่องอยากบอก</p>
+    <button class="env" id="env" aria-label="เปิดจดหมาย">
+      <span class="back"></span><span class="letter">♡</span><span class="front"></span><span class="flap"></span><span class="seal">♥</span>
+    </button>
+    <span class="hint" id="hint">แตะที่ซองเพื่อเปิดอ่าน</span>
+  </section>
+
+  <section class="card hidden" id="mainCard">
     <div class="art" id="art">
       <span class="spark s1">♡</span><span class="spark s2">✦</span><span class="spark s3">♡</span>
       <svg viewBox="0 0 140 140" role="img" aria-label="น้องคอร์กี้" id="corgi">
@@ -116,14 +144,24 @@ const sadArt=(()=>{const t=document.createElement("div");t.innerHTML=happyArt;co
  add("path",{d:"M55 84 Q52 92 55 96 Q59 92 55 84Z",fill:"#9fd3ec"});
  add("path",{d:"M85 84 Q82 92 85 96 Q89 92 85 84Z",fill:"#9fd3ec"});
  return '<span class="spark s1">♡</span>'+t.innerHTML;})();
-
 noBtn.addEventListener("touchstart",e=>{e.preventDefault();noBtn.click();},{passive:false});
 noBtn.addEventListener("click",()=>{
   noCount++;
   artEl.innerHTML=sadArt;
-  $("msg").textContent=msgs[Math.min(noCount-1,msgs.length-1)];
+  $("msg").textContent=msgs[(noCount-1)%msgs.length];
   runAway();
   noBtn.blur();
+});
+
+/* หน้าแรก: ซองจดหมาย (แตะเพื่อเริ่มเพลง) */
+const song=new Audio("song.mp3");song.loop=true;song.volume=.6;
+$("env").addEventListener("click",()=>{
+  const env=$("env");if(env.classList.contains("open"))return;
+  env.classList.add("open");$("hint").textContent="♡";
+  song.play().catch(()=>{});
+  hearts();
+  setTimeout(()=>$("intro").classList.add("fadeout"),1900);
+  setTimeout(()=>{$("intro").classList.add("hidden");const m=$("mainCard");m.classList.remove("hidden");m.classList.add("fadein");},2500);
 });
 
 /* ปุ่ม "จีบได้สิ" แสดงรูปน้องหมา */
