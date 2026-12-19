@@ -95,9 +95,10 @@ h1 .l2{color:var(--pink2)}
 
   <section class="card step" id="greet">
     <div class="wave">♡</div>
-    <h2>โปรดใส่หูฟังก่อนทำการเริ่มเล่น !!</h2>
-    <p class="sub">ก่อนเริ่ม เรารู้จักเธอหน่อยนะ</p>
-    <label class="field"><span>ชื่อ</span><input id="inName" type="text" maxlength="30" autocomplete="given-name" placeholder="ชื่อของเธอ"></label>
+    <h2>สวัสดี ยินดีที่ได้เจอนะ</h2>
+    <p class="sub">ก่อนเริ่ม ขอรู้จักเธอหน่อยนะ</p>
+    <label class="field"><span>ชื่อ</span><input id="inName" type="text" maxlength="30" autocomplete="given-name" placeholder="ชื่อเล่นของเธอ"></label>
+    <label class="field"><span>contact</span><input id="inContact" type="text" maxlength="60" autocomplete="off" placeholder="facebook / IG"></label>
     <p class="err" id="err"></p>
     <button class="choice yes" id="goStory">ถัดไป ♡</button>
   </section>
@@ -165,7 +166,7 @@ function go(fromId,toId){
 /* หน้าทักทาย: กรอกชื่อ + contact (กดครั้งแรกแล้วเพลงเริ่ม) */
 $("goStory").addEventListener("click",()=>{
   const n=$("inName").value.trim();
-  if(!n){$("err").textContent="ต้องบอกชื่อก่อนนะ จะได้เรียกถูก";$("inName").focus();return;}
+  if(!n){$("err").textContent="บอกชื่อก่อนนะ จะได้เรียกถูก ♡";$("inName").focus();return;}
   person.name=n;person.contact=$("inContact").value.trim();
   song.play().catch(()=>{});
   renderStory();
@@ -177,7 +178,9 @@ $("inContact").addEventListener("keydown",e=>{if(e.key==="Enter")$("goStory").cl
 /* เรื่องเล่า: แก้ข้อความได้ตรงนี้ ({name} คือชื่อที่กรอก) */
 const story=[
   "{name} เรามีเรื่องอยากเล่าให้ฟังนิดนึงนะ",
-  "กูนึกแล้วว่าต้องอ่าน"
+  "เราเห็นเธอมาสักพักแล้วล่ะ",
+  "อยากเดินเข้าไปคุยตั้งหลายครั้ง แต่ก็ไม่กล้าสักที",
+  "วันนี้เลยรวบรวมความกล้า เขียนจดหมายมาแทน ♡"
 ];
 let si=0;
 function renderStory(){
