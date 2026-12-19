@@ -86,6 +86,8 @@ body{padding:16px 12px}
 .qtag{font-size:12px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
 #quiz .dots{margin:8px 0 14px}
 #qTitle{font-size:24px;margin:0 0 16px}
+.qin{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:14px 16px;font-family:inherit;font-size:18px;color:var(--ink);outline:none;text-align:center}
+.qin:focus{border-color:var(--pink)}
 .qbody{min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
 .opts{display:flex;flex-direction:column;gap:10px;width:100%}
 .opt{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:16px;padding:14px 18px;font-family:inherit;font-size:17px;font-weight:700;cursor:pointer;transition:background .2s,border-color .2s}
@@ -103,7 +105,6 @@ body{padding:16px 12px}
 input[type=range]{width:100%;max-width:300px;accent-color:#7fb3e0}
 .holdbtn{position:relative;width:128px;height:128px;border-radius:50%;border:2px solid var(--line);background:#fff;overflow:hidden;cursor:pointer;touch-action:none;padding:0;display:grid;place-items:center;box-shadow:0 10px 24px #5b7a9b22}
 .hfill{position:absolute;left:0;right:0;bottom:0;height:0;background:#bcdcf5}
-.hheart{position:relative;font-size:60px;color:var(--pink2);line-height:1}
 .holdbtn.shake{animation:shake .25s linear infinite}
 @keyframes shake{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(-2px,1px) rotate(-3deg)}75%{transform:translate(2px,-1px) rotate(3deg)}}
 .hhint{margin:6px 0 0;font-size:15px;color:var(--muted);min-height:22px}
@@ -113,8 +114,8 @@ input[type=range]{width:100%;max-width:300px;accent-color:#7fb3e0}
 @media(max-width:480px){
 #qTitle{font-size:19px;margin-bottom:12px}
 .opt{font-size:15px;padding:12px 14px}
+.qin{font-size:16px;padding:12px 14px}
 .holdbtn{width:108px;height:108px}
-.hheart{font-size:50px}
 .qbody{min-height:176px}
 .react{font-size:15px}
 .opts.trap .opt{min-width:140px}
@@ -314,7 +315,6 @@ for(let i=0;i<3;i++){const c=document.createElement("div");c.className="cloud";c
 /* ═══════════════════════════════════════
    หน้า 1 · ทักทาย + กรอกชื่อ  (ปุ่ม "หน้าต่อไปเล้ย")
    ═══════════════════════════════════════ */
-/* หน้าทักทาย: กรอกชื่อ + ช่องทางติดต่อ (กดครั้งแรกแล้วเพลงเริ่ม) */
 $("goStory").addEventListener("click",()=>{
   const n=$("inName").value.trim();
   if(!n){$("err").textContent="บอกชื่อก่อนนะ จะได้เรียกถูก ♡";$("inName").focus();return;}
@@ -329,23 +329,13 @@ $("inName").addEventListener("keydown",e=>{if(e.key==="Enter")$("goStory").click
 /* ═══════════════════════════════════════
    หน้า 2 · เรื่องเล่ายาว  (แก้ข้อความที่ storyText)
    ═══════════════════════════════════════ */
-/* เรื่องเล่า (หน้ายาว อ่านประมาณ 1 นาที)
-   {name} = ชื่อที่กรอก   [[คำ|ความลับ]] = คำสีฟ้าที่แตะแล้วมีข้อความลับโผล่ */
+/* {name} = ชื่อที่กรอก   [[คำ|ความลับ]] = คำสีฟ้าที่แตะแล้วมีข้อความลับโผล่ */
 const storyText=[
- "{name} เรามีเรื่องอยากเล่าให้ฟังนิดนึงนะ ยาวหน่อย แต่ขอให้อ่านจนจบนะ",
- "ครั้งแรกที่เห็นเธอ เราจำได้เลยว่าวันนั้นอากาศดีมาก ไม่ได้ดีเพราะแดดหรอก แต่ดีเพราะมี[[เธอ|แอบมองอยู่ไกลๆ นะ]]อยู่ตรงนั้น",
- "หลังจากนั้นเราก็เห็นเธอมาสักพักแล้วล่ะ บางวันก็แค่เดินผ่าน บางวันก็แอบยิ้มให้ตัวเองทั้งที่ไม่มีอะไรเกิดขึ้นเลย",
- "เราอยากเดินเข้าไปคุยตั้งหลายครั้ง [[คิดบทพูดไว้ในหัวเป็นร้อยแบบ|ซ้อมหน้ากระจกด้วยนะ]] ตั้งแต่ทักทายธรรมดาไปจนถึงมุกที่คิดว่าเธอน่าจะขำ",
- "แต่พอถึงเวลาจริงๆ ขาก็เหมือนไม่ใช่ขาของเรา ใจเต้นแรงจนกลัวว่าเธอจะได้ยิน เลยได้แต่เดินผ่านไปเฉยๆ แล้วก็กลับมาเสียใจทีหลังว่า ทำไมไม่กล้าสักที",
- "เราเลยเฝ้าถามตัวเองว่า ถ้าไม่ลองพูดอะไรเลย เราจะรู้ได้ยังไงว่าเธอคิดยังไง หรือเธออาจจะแค่รอใครสักคนเข้าไปทักก็ได้",
- "วันนี้เลยตัดสินใจรวบรวมความกล้าทั้งหมดที่มี แล้ว[[เขียนจดหมายฉบับนี้|ใช้เวลาคิดนานมากกกก]]มาแทน ถึงจะไม่ได้เดินเข้าไปหา แต่ก็หวังว่าเธอจะรับรู้ถึงความตั้งใจของเรา",
- "ไม่ต้องรีบตอบอะไรตอนนี้หรอก แค่อยากให้เธอรู้ว่ามีคนคนนึงที่คิดถึงเธอ แล้วก็อยากรู้จักเธอให้มากกว่านี้",
- "ก่อนจะถึงคำถามสำคัญ ขอถามอะไรเล็กๆ น้อยๆ ก่อนนะ จะได้รู้จักกันมากขึ้น ตอบตามใจได้เลย [[ไม่มีถูกไม่มีผิด|ยกเว้นข้อที่มีกับดัก]]",
- "พร้อมแล้วก็กดหน้าต่อไปเล้ย ♡"
+ "ยังไม่ได้ใส่เนื้อหา ข้ามไปก่อน"
 ];
-const SECRETS=4;let found=0;
+const SECRETS=(storyText.join("").match(/\[\[/g)||[]).length;let found=0;
 const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function updHint(){$("sHint").textContent=found<SECRETS?"เลื่อนอ่านให้จบ แล้วแตะคำสีฟ้าเพื่อเปิดความลับ ("+found+"/"+SECRETS+")":"เจอความลับครบแล้ว ♡";}
+function updHint(){$("sHint").textContent=SECRETS===0?"":found<SECRETS?"เลื่อนอ่านให้จบ แล้วแตะคำสีฟ้าเพื่อเปิดความลับ ("+found+"/"+SECRETS+")":"เจอความลับครบแล้ว ♡";}
 function buildStory(){
   found=0;
   $("storyTitle").textContent="ถึง "+person.name;
@@ -373,16 +363,15 @@ $("backStory").addEventListener("click",()=>go("story","greet"));
 /* ═══════════════════════════════════════
    หน้า 3+ · คำถามทีละข้อ  (แก้ที่ quiz)
    ═══════════════════════════════════════ */
-/* คำถามให้ตอบทีละหน้า (หน้า 3 เป็นต้นไป) */
 let snackV="ขนม";
 const quiz=[
- {t:"choice",q:"ขนมที่ชอบที่สุดคืออะไร ?",opts:["ชานมไข่มุก","ไอศกรีม","เค้กนุ่มๆ","ขนมไทย"],pick:["ชานมไข่มุก","ไอศกรีม","เค้ก","ขนมไทย"],
-  react:["ชานมไข่มุกเหรอ จดไว้เลย","ไอศกรีมก็ดีนะ แต่ต้องรีบกินก่อนละลาย","เค้กนุ่มๆ ข้อนี้ถูกใจเรามาก","ขนมไทยเหรอ รสนิยมดีสุดๆ"],snack:true},
- {t:"choice",q:"ถ้าวันนี้ไปเที่ยวได้ทันที อยากไปไหน ?",opts:["ทะเล","คาเฟ่น่ารักๆ","ดูหนัง","นอนอยู่บ้าน"],
-  react:["ทะเลเหรอ ชอบเลย ลมเย็นๆ ด้วย","คาเฟ่น่ารักๆ เราเก็บชื่อร้านไว้เพียบ","ดูหนังเหรอ เดี๋ยวแบ่งป๊อปคอร์นให้","นอนอยู่บ้านก็ดีนะ แต่ลองออกมาเจอกันบ้างก็ได้นะ"]},
- {t:"slider",q:"ตอนนี้ใจเต้นกี่เปอร์เซ็นต์ ?"},
- {t:"trap",q:"ถ้าเราชวนไปกินขนมด้วยกัน เธอจะ...",},
- {t:"hold",q:"ข้อสุดท้าย ช่วยชาร์จความกล้าให้เราหน่อย"}
+ {t:"text",q:"ขนมที่ชอบที่สุดคืออะไร ?",ph:"พิมพ์ชื่อขนมที่ชอบ",react:"จดไว้เลย เดี๋ยวเอาไปเลี้ยง",snack:true},
+ {t:"text",q:"ถ้าวันนี้ได้ทำอะไรก็ได้ 1 อย่าง อยากทำอะไร ?",ph:"พิมพ์อะไรก็ได้เลย",react:"ฟังดูน่าสนใจ เราจำไว้นะ"},
+ {t:"slider",q:"คิดว่าตัวเองน่ารักกี่เปอร์เซ็นต์ ?"},
+ {t:"trap",q:"ถ้าวันหนึ่งเราเดินเข้าไปทักทายเธอ เธอจะ...",
+  go:"ยิ้มให้ทันที",think:"ขอคิดดูก่อน",no:"แกล้งไม่ได้ยิน",noFinal:"ยิ้มให้ก็ได้ ♡",
+  rGo:"ตกลงตามนี้นะ ห้ามเปลี่ยนใจ",rThink:"คิดเสร็จแล้ว ตอบว่า ยิ้มให้ทันที ใช่มั้ย",rNoFinal:"ตอบว่ายิ้มให้เถอะนะ",rNoDone:"ยิ้มให้ก็ได้เหรอ เย้"},
+ {t:"hold",q:"เว้นไว้ก่อน ยังคิดไม่ออก"}
 ];
 let qi=0,qTimer=null,qTick=null,qLock=false;
 function qReact(txt){const r=$("qReact");r.textContent=txt;r.classList.remove("pop");void r.offsetWidth;r.classList.add("pop");}
@@ -402,25 +391,29 @@ function renderQ(){
   $("qTitle").textContent=q.q;
   $("qReact").textContent="";
   body.classList.remove("fadein");void body.offsetWidth;body.classList.add("fadein");
-  if(q.t==="choice"){
-    body.innerHTML='<div class="opts">'+q.opts.map((o,i)=>'<button class="opt" data-i="'+i+'">'+o+'</button>').join("")+'</div>';
-    body.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
-      if(qLock)return;const i=+b.dataset.i;b.classList.add("sel");
-      if(q.snack)snackV=q.pick[i];
-      qReact(q.react[i]);qNext(1500);
-    });
+  if(q.t==="text"){
+    body.innerHTML='<input class="qin" id="qin" type="text" maxlength="40" autocomplete="off" placeholder="'+q.ph+'" aria-label="'+q.q+'"><button class="choice yes" id="qOk">ตอบเลย</button>';
+    const ok=()=>{
+      if(qLock)return;const v=$("qin").value.trim();
+      if(!v){qReact("พิมพ์อะไรสักหน่อยนะ");$("qin").focus();return;}
+      if(q.snack)snackV=v;
+      qReact(q.react);qNext(1500);
+    };
+    $("qOk").onclick=ok;
+    $("qin").addEventListener("keydown",e=>{if(e.key==="Enter")ok();});
+    setTimeout(()=>{if($("qin"))$("qin").focus();},350);
   }else if(q.t==="slider"){
-    body.innerHTML='<div class="beat" id="beat">♥</div><div class="pct"><b id="pv">50</b>%</div><input type="range" id="rg" min="0" max="100" value="50" aria-label="ใจเต้นกี่เปอร์เซ็นต์"><button class="choice yes" id="rgOk">ตอบเลย</button>';
+    body.innerHTML='<div class="beat" id="beat">♥</div><div class="pct"><b id="pv">50</b>%</div><input type="range" id="rg" min="0" max="100" value="50" aria-label="น่ารักกี่เปอร์เซ็นต์"><button class="choice yes" id="rgOk">ตอบเลย</button>';
     const rg=$("rg"),upd=()=>{const v=+rg.value;$("pv").textContent=v;const b=$("beat");b.style.fontSize=(40+v*.45)+"px";b.style.animationDuration=(1.5-v/100*1.1)+"s";};
     rg.oninput=upd;upd();
     $("rgOk").onclick=()=>{if(qLock)return;const v=+rg.value;
-      qReact(v<30?"แค่นี้เองเหรอ เดี๋ยวเราทำให้เต้นแรงกว่านี้เอง":v<70?"กำลังดีเลย ไม่เร็วไม่ช้า":v<100?"แรงขนาดนั้น ระวังหัวใจนะ":"100% เลย ใจตรงกันแล้วมั้ง");
+      qReact(v<30?"ต่ำไปแล้ว ในสายตาเราน่ารักกว่านั้นเยอะ":v<70?"ถ่อมตัวจังเลย":v<100?"มั่นใจดีนะ ขออีกนิดให้ถึง 100 ได้มั้ย":"100% เลย ใจตรงกันแล้วมั้ง");
       qNext(1700);};
   }else if(q.t==="trap"){
-    body.innerHTML='<div class="opts trap"><button class="opt" id="tGo">ไปสิ</button><button class="opt" id="tThink">ขอคิดดูก่อน</button><button class="opt" id="tNo">ไม่ไป</button></div>';
-    $("tGo").onclick=()=>{if(qLock)return;$("tGo").classList.add("sel");qReact("ตกลงตามนี้นะ ห้ามเบี้ยว");qNext(1500);};
+    body.innerHTML='<div class="opts trap"><button class="opt" id="tGo">'+q.go+'</button><button class="opt" id="tThink">'+q.think+'</button><button class="opt" id="tNo">'+q.no+'</button></div>';
+    $("tGo").onclick=()=>{if(qLock)return;$("tGo").classList.add("sel");qReact(q.rGo);qNext(1500);};
     $("tThink").onclick=()=>{if(qLock)return;qLock=true;let n=3;qReact("กำลังคิด... "+n);
-      qTick=setInterval(()=>{n--;if(n>0)qReact("กำลังคิด... "+n);else{clearInterval(qTick);qReact("คิดเสร็จแล้ว ตอบว่า ไปสิ ใช่มั้ย");qNext(1700);}},900);};
+      qTick=setInterval(()=>{n--;if(n>0)qReact("กำลังคิด... "+n);else{clearInterval(qTick);qReact(q.rThink);qNext(1700);}},900);};
     let dodge=0;const nw=$("tNo"),says=["ปุ่มนี้เสียนะ","ฮั่นแน่ จะหนีเหรอ","เกือบกดโดนแล้ว"];
     const tryNo=e=>{
       if(qLock)return;
@@ -428,21 +421,21 @@ function renderQ(){
         e.preventDefault();
         nw.style.transform="translate("+((Math.random()*2-1)*60)+"px,"+((Math.random()*2-1)*46)+"px)";
         qReact(says[dodge]);dodge++;
-        if(dodge===3)setTimeout(()=>{nw.style.transform="";nw.textContent="ไปก็ได้ ♡";qReact("ตอบว่าไปเถอะนะ");},450);
-      }else if(e.type==="click"){qReact("ไปก็ได้เหรอ เย้");qNext(1500);}
+        if(dodge===3)setTimeout(()=>{nw.style.transform="";nw.textContent=q.noFinal;qReact(q.rNoFinal);},450);
+      }else if(e.type==="click"){qReact(q.rNoDone);qNext(1500);}
     };
     nw.addEventListener("mouseenter",e=>{if(dodge<3)tryNo(e);});
     nw.addEventListener("touchstart",e=>{if(dodge<3)tryNo(e);},{passive:false});
     nw.addEventListener("click",tryNo);
   }else if(q.t==="hold"){
-    body.innerHTML='<button class="holdbtn" id="hb" aria-label="กดค้างเพื่อชาร์จความกล้า"><span class="hfill" id="hf"></span><span class="hheart">♥</span></button><p class="hhint" id="hh">กดค้างที่หัวใจไว้นะ</p>';
+    body.innerHTML='<button class="holdbtn" id="hb" aria-label="กดค้างที่ปุ่มไว้นะ"><span class="hfill" id="hf"></span></button><p class="hhint" id="hh">กดค้างที่ปุ่มไว้นะ</p>';
     let pr=0,holding=false;const hb=$("hb");
     qTick=setInterval(()=>{
       if(qLock)return;
       pr=holding?Math.min(100,pr+100/48):Math.max(0,pr-2.2);
       $("hf").style.height=pr+"%";hb.classList.toggle("shake",holding&&pr>0&&pr<100);
-      if(pr>=100){clearInterval(qTick);holding=false;$("hh").textContent="";qReact("ความกล้าเต็มแล้ว ไปต่อกันเลย");qNext(1400);}
-      else $("hh").textContent=holding?(pr>66?"เกือบแล้ว อย่าปล่อยนะ":pr>33?"กำลังชาร์จ...":"ค่อยๆ เพิ่มขึ้นแล้ว"):(pr>0?"อ๊ะ ปล่อยแล้วความกล้าลดลงนะ":"กดค้างที่หัวใจไว้นะ");
+      if(pr>=100){clearInterval(qTick);holding=false;$("hh").textContent="";qReact("เต็มแล้ว ไปต่อกันเลย");qNext(1400);}
+      else $("hh").textContent=holding?(pr>66?"เกือบแล้ว อย่าปล่อยนะ":pr>33?"กำลังชาร์จ...":"ค่อยๆ เพิ่มขึ้นแล้ว"):(pr>0?"อ๊ะ ปล่อยแล้วลดลงนะ":"กดค้างที่ปุ่มไว้นะ");
     },50);
     const on=e=>{e.preventDefault();holding=true;},off=()=>{holding=false;};
     hb.addEventListener("pointerdown",on);
@@ -461,7 +454,6 @@ $("backQuiz").addEventListener("click",()=>{
 /* ═══════════════════════════════════════
    หน้าซองจดหมาย
    ═══════════════════════════════════════ */
-/* หน้าแรก: ซองจดหมาย (แตะเพื่อเริ่มเพลง) */
 $("env").addEventListener("click",()=>{
   const env=$("env");if(env.classList.contains("open"))return;
   env.classList.add("open");$("hint").textContent="♡";
@@ -478,12 +470,12 @@ $("backIntro").addEventListener("click",()=>{
 /* ═══════════════════════════════════════
    หน้าคำถามขอจีบ  (ปุ่มหนี น้องหมาน้อยใจ ข้อความเด้ง + ตอนจบ)
    ═══════════════════════════════════════ */
-/* ✏️ ข้อความที่แก้ได้ */
+/* ✏️ ข้อความที่แก้ได้ (ข้อความที่ n จะคู่กับรูป n.jpg) */
 const msgs=["เอ๊ะกดผิดรึเปล่า","ไม่ให้จริงหรอออ","ปุ่มนี้เสียแล้วลองกดใหม่อีกทีซิ","ฮันแน่ !","ขอจีบเถอะนะ นะ นะ นะ"];
 let noCount=0;
 const noBtn=$("no"), buttons=$("buttons");
 
-/* ข้อความเด้งใกล้ๆ การ์ด (รอบจุดเล่นตรงกลาง) สุ่มตำแหน่ง สุ่มสี ไม่ซ้ำสีเดิมติดกัน */
+/* ข้อความเด้งใกล้ๆ การ์ด สุ่มตำแหน่ง สุ่มสี ไม่ซ้ำสีเดิมติดกัน */
 const TOAST_COLORS=[
  {bg:"#ffe0e8",bd:"#f4a9bd",fg:"#9c3a58"},
  {bg:"#d9f3e6",bd:"#8fd1b0",fg:"#2c6a4c"},
@@ -504,7 +496,6 @@ function showToast(text){
   t.style.visibility="hidden";document.body.appendChild(t);
   const tw=t.offsetWidth,th=t.offsetHeight;
   const cr=$("mainCard").getBoundingClientRect();
-  /* 6 จุดรอบๆ กลางการ์ด: บน/ล่าง/ซ้าย/ขวา (เยื้องกันนิดหน่อย) */
   const spots=[[.5,.04],[.2,.22],[.8,.22],[.2,.82],[.8,.82],[.5,.96]];
   let k;do{k=Math.floor(Math.random()*spots.length);}while(k===lastSpot);lastSpot=k;
   let x=cr.left+cr.width*spots[k][0]-tw/2+(Math.random()*30-15);
@@ -516,7 +507,7 @@ function showToast(text){
   toastTimer=setTimeout(()=>{t.classList.add("out");setTimeout(()=>{if(toastEl===t){t.remove();toastEl=null;}},500);},4500);
 }
 
-/* ปุ่ม "ไม่ให้จีบ" หนีไปอีกที่แบบสุ่ม (อยู่ในกรอบการ์ด) */
+/* ปุ่ม "ไม่ให้จีบ" หนีไปอีกที่แบบสุ่ม (เลี่ยงตำแหน่งข้อความที่เด้ง) */
 function hitsToast(x,y,w,h){
   if(!toastEl)return false;const t=toastEl.getBoundingClientRect(),m=10;
   return x<t.right+m&&x+w>t.left-m&&y<t.bottom+m&&y+h>t.top-m;
@@ -532,7 +523,7 @@ function runAway(){
 }
 noBtn.addEventListener("mouseenter",()=>{ if(noCount>0) runAway(); });
 
-/* น้องคอร์กี้น้อยใจ */
+/* น้องคอร์กี้น้อยใจ (ใช้สำรองถ้าหารูปไม่เจอ) */
 const artEl=$("art"), happyArt=artEl.innerHTML;
 const sadArt=(()=>{const t=document.createElement("div");t.innerHTML=happyArt;const sv=t.querySelector("svg");
  sv.setAttribute("aria-label","น้องคอร์กี้น้อยใจ");
@@ -547,7 +538,7 @@ const sadArt=(()=>{const t=document.createElement("div");t.innerHTML=happyArt;co
  add("path",{d:"M55 84 Q52 92 55 96 Q59 92 55 84Z",fill:"#9fd3ec"});
  add("path",{d:"M85 84 Q82 92 85 96 Q89 92 85 84Z",fill:"#9fd3ec"});
  return '<span class="spark s1">♡</span>'+t.innerHTML;})();
-/* รูปสุนัขตอนกด "ไม่ให้จีบ": ใช้ไฟล์ 1.jpg ถึง 5.jpg ตามลำดับข้อความ (ลองนามสกุลอื่นให้ ถ้าไม่เจอจะใช้น้องคอร์กี้น้อยใจแทน) */
+/* รูปสุนัขตอนกด "ไม่ให้จีบ": ใช้ไฟล์ 1.jpg ถึง 5.jpg ตามลำดับข้อความ (ถ้าไม่เจอจะใช้น้องคอร์กี้น้อยใจแทน) */
 const NO_EXTS=["jpg","png","jpeg","webp","JPG","PNG"];
 function showNoPic(n){
   artEl.innerHTML='<span class="spark s1">♡</span><span class="spark s3">♡</span>';
@@ -585,9 +576,8 @@ $("backMain").addEventListener("click",()=>{
 (function(){
   const exts=["jpg","png","jpeg","webp","JPG","PNG"];let k=0;
   const img=new Image();img.className="pic";img.alt="รูปหน้าหลัก";
-  img.onload=()=>{happyArt2='<span class="spark s1">♡</span><span class="spark s2">✦</span><span class="spark s3">♡</span>';artEl.innerHTML=happyArt2;artEl.appendChild(img);};
+  img.onload=()=>{artEl.innerHTML='<span class="spark s1">♡</span><span class="spark s2">✦</span><span class="spark s3">♡</span>';artEl.appendChild(img);};
   img.onerror=()=>{k++;if(k<exts.length)img.src="main."+exts[k];};
-  let happyArt2="";
   img.src="main."+exts[0];
 })();
 
