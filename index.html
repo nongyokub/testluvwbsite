@@ -27,10 +27,10 @@ body{margin:0;min-height:100vh;padding:28px 16px;display:grid;place-items:center
 .page{width:min(100%,520px);position:relative;z-index:1}
 .top{display:flex;justify-content:space-between;align-items:center;margin:0 5px 14px;color:var(--muted);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
 .card{background:var(--paper);border:1px solid #e6eef6;border-radius:36px;padding:36px 28px 40px;text-align:center;box-shadow:0 22px 60px #5b7a9b1c,0 3px 10px #5b7a9b0d;position:relative;overflow:hidden}
-.art{width:230px;height:230px;margin:4px auto 24px;border-radius:54px;background:linear-gradient(145deg,#eef5fb,#fbf5e6);display:grid;place-items:center;position:relative}
+.art{width:230px;height:230px;margin:4px auto 24px;border-radius:54px;background:linear-gradient(145deg,#eef5fb,#fbf5e6);display:grid;place-items:center;position:relative;overflow:hidden}
 .art .pic{width:100%;height:100%;object-fit:cover;border-radius:54px;position:absolute;inset:0}
 .art svg{width:198px;height:198px}
-.spark{position:absolute;color:var(--pink);font-size:28px}.s1{top:28px;left:32px}.s2{right:30px;top:44px;font-size:20px}.s3{bottom:18px;right:25px}
+.spark{position:absolute;color:var(--pink);font-size:28px;z-index:1}.s1{top:28px;left:32px}.s2{right:30px;top:44px;font-size:20px}.s3{bottom:18px;right:25px}
 h1{font-family:"Mali","Noto Sans Thai",sans-serif;font-weight:700;font-size:34px;line-height:1.5;margin:0 0 18px;color:var(--ink)}
 h1 .l2{color:var(--pink2)}
 .buttons{display:flex;gap:10px;justify-content:center;position:relative;min-height:72px;align-items:center;flex-wrap:wrap}
@@ -74,7 +74,6 @@ h1 .l2{color:var(--pink2)}
 .field input{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:14px 16px;font-family:inherit;font-size:18px;color:var(--ink);outline:none}
 .field input:focus{border-color:var(--pink)}
 .err{min-height:22px;margin:0 0 8px;color:var(--pink2);font-size:15px;font-weight:700}
-.wave{font-size:54px;margin:0 0 6px;color:var(--pink)}
 .line{min-height:170px;display:grid;place-items:center;font-size:27px;line-height:1.7;font-weight:700;color:var(--ink);padding:0 6px}
 .dots{display:flex;gap:8px;justify-content:center;margin:6px 0 22px}
 .dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
@@ -85,7 +84,7 @@ h1 .l2{color:var(--pink2)}
 .sum div+div{border-left:1px solid var(--line)}
 .sum div span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--pink2)}
 .sum div em{font-style:normal;font-size:17px;line-height:1.4;color:var(--ink);word-break:break-word}
-@media(max-width:480px){.line{font-size:23px;min-height:150px}.env{width:220px;height:150px}.env .flap{height:88px}.env .seal{top:68px}.intro h2{font-size:24px}h1{font-size:27px}.card{padding:30px 20px 34px}.art{width:200px;height:200px;border-radius:48px}.art .pic{border-radius:48px}.art svg{width:170px;height:170px}.choice{font-size:17px;min-width:132px;padding:14px 20px}}
+@media(max-width:480px){.line{font-size:23px;min-height:150px}.env{width:220px;height:150px}.env .flap{height:88px}.env .seal{top:68px}.intro h2{font-size:24px}.step h2{font-size:24px}h1{font-size:27px}.card{padding:30px 20px 34px}.art{width:200px;height:200px;border-radius:48px}.art .pic{border-radius:48px}.art svg{width:170px;height:170px}.choice{font-size:17px;min-width:132px;padding:14px 20px}}
 </style>
 </head>
 <body>
@@ -94,13 +93,11 @@ h1 .l2{color:var(--pink2)}
   <div class="top"><span>just for you · ♡</span></div>
 
   <section class="card step" id="greet">
-    <div class="wave">♡</div>
-    <h2>สวัสดี ยินดีที่ได้เจอนะ</h2>
-    <p class="sub">ก่อนเริ่ม ขอรู้จักเธอหน่อยนะ</p>
+    <h2>คำเตือน โปรดใส่หูฟังก่อนทำการเริ่มเล่น !</h2>
+    <p class="sub">ก่อนเริ่มขอรู้จักเธอหน่อยนะ</p>
     <label class="field"><span>ชื่อ</span><input id="inName" type="text" maxlength="30" autocomplete="given-name" placeholder="ชื่อเล่นของเธอ"></label>
-    <label class="field"><span>contact</span><input id="inContact" type="text" maxlength="60" autocomplete="off" placeholder="facebook / IG"></label>
     <p class="err" id="err"></p>
-    <button class="choice yes" id="goStory">ถัดไป ♡</button>
+    <button class="choice yes" id="goStory">ถัดไป</button>
   </section>
 
   <section class="card step hidden" id="story">
@@ -116,6 +113,14 @@ h1 .l2{color:var(--pink2)}
       <span class="back"></span><span class="letter">♡</span><span class="front"></span><span class="flap"></span><span class="seal">♥</span>
     </button>
     <span class="hint" id="hint">แตะที่ซองเพื่อเปิดอ่าน</span>
+  </section>
+
+  <section class="card step hidden" id="contactCard">
+    <h2>ขอช่องทางติดต่อเธอหน่อยนะ</h2>
+    <p class="sub">จะได้ชวนไปเลี้ยงขนมถูกที่</p>
+    <label class="field"><span>contact</span><input id="inContact" type="text" maxlength="60" autocomplete="off" placeholder="facebook / ig"></label>
+    <p class="err" id="errC"></p>
+    <button class="choice yes" id="sendContact">ตกลง</button>
   </section>
 
   <section class="card hidden" id="mainCard">
@@ -163,17 +168,16 @@ function go(fromId,toId){
   setTimeout(()=>{f.classList.add("hidden");f.classList.remove("fadeout");t.classList.remove("hidden");t.classList.remove("fadein");void t.offsetWidth;t.classList.add("fadein");},550);
 }
 
-/* หน้าทักทาย: กรอกชื่อ + contact (กดครั้งแรกแล้วเพลงเริ่ม) */
+/* หน้าทักทาย: กรอกชื่อ (กดครั้งแรกแล้วเพลงเริ่ม) */
 $("goStory").addEventListener("click",()=>{
   const n=$("inName").value.trim();
   if(!n){$("err").textContent="บอกชื่อก่อนนะ จะได้เรียกถูก ♡";$("inName").focus();return;}
-  person.name=n;person.contact=$("inContact").value.trim();
+  person.name=n;
   song.play().catch(()=>{});
   renderStory();
   go("greet","story");
 });
-$("inName").addEventListener("keydown",e=>{if(e.key==="Enter")$("inContact").focus();});
-$("inContact").addEventListener("keydown",e=>{if(e.key==="Enter")$("goStory").click();});
+$("inName").addEventListener("keydown",e=>{if(e.key==="Enter")$("goStory").click();});
 
 /* เรื่องเล่า: แก้ข้อความได้ตรงนี้ ({name} คือชื่อที่กรอก) */
 const story=[
@@ -260,24 +264,44 @@ $("env").addEventListener("click",()=>{
   setTimeout(()=>{$("intro").classList.add("hidden");const m=$("mainCard");m.classList.remove("hidden");m.classList.add("fadein");},2500);
 });
 
-/* ปุ่ม "จีบได้สิ" แสดงรูปน้องหมา + สรุปชื่อ/contact */
+/* ปุ่ม "จีบได้สิ" -> ไปหน้ากรอก contact -> แล้วขึ้นหน้าสรุปพร้อมรูปน้องหมา */
 $("yes").onclick=()=>{
   noBtn.classList.add("hidden");
+  hearts();
+  go("mainCard","contactCard");
+  setTimeout(()=>$("inContact").focus(),700);
+};
+function finishContact(){
+  const c=$("inContact").value.trim();
+  if(!c){$("errC").textContent="ใส่ช่องทางติดต่อก่อนนะ ♡";$("inContact").focus();return;}
+  person.contact=c;
   $("sName").textContent=person.name||"-";
-  $("sContact").textContent=person.contact||"-";
+  $("sContact").textContent=person.contact;
   $("ask").classList.add("hidden");
   $("done").classList.add("show");
   $("art").innerHTML=`<span class="spark s1">♡</span><span class="spark s3">♡</span><img class="pic" src="corgi.jpg" alt="น้องหมาสวมหมวกยีนส์ถือดอกไม้เหลือง">`;
-  hearts();
   if(OWNER_LINK){
     const a=document.createElement("a");a.className="choice yes send";a.style.display="inline-block";a.style.textDecoration="none";
     a.textContent="ตอบกลับให้เขา ♡";
-    const txt=person.name+" ตอบว่า จีบได้สิ ♡"+(person.contact?" (ติดต่อ: "+person.contact+")":"");
+    const txt=person.name+" ตอบว่า จีบได้สิ ♡ (ติดต่อ: "+person.contact+")";
     a.href=OWNER_LINK.startsWith("mailto:")?OWNER_LINK+"?subject="+encodeURIComponent("คำตอบจาก "+person.name)+"&body="+encodeURIComponent(txt):OWNER_LINK;
     a.target="_blank";a.rel="noopener";
     $("done").appendChild(a);
   }
-};
+  go("contactCard","mainCard");
+  setTimeout(hearts,700);
+}
+$("sendContact").addEventListener("click",finishContact);
+$("inContact").addEventListener("keydown",e=>{if(e.key==="Enter")finishContact();});
+
+/* รูปหน้าหลังเปิดจดหมาย: ใช้ main.jpg ถ้าหาไม่เจอจะใช้น้องคอร์กี้วาดแทน */
+(function(){
+  const exts=["jpg","png","jpeg","webp","JPG","PNG"];let k=0;
+  const img=new Image();img.className="pic";img.alt="รูปหน้าหลัก";
+  img.onload=()=>{artEl.innerHTML='<span class="spark s1">♡</span><span class="spark s2">✦</span><span class="spark s3">♡</span>';artEl.appendChild(img);};
+  img.onerror=()=>{k++;if(k<exts.length)img.src="main."+exts[k];};
+  img.src="main."+exts[0];
+})();
 
 function hearts(){for(let i=0;i<12;i++){const h=document.createElement("span");h.className="heart";h.textContent=Math.random()>.5?"♡":"♥";h.style.left=(38+Math.random()*24)+"vw";h.style.top=(58+Math.random()*15)+"vh";h.style.fontSize=(14+Math.random()*16)+"px";document.body.appendChild(h);setTimeout(()=>h.remove(),2300);}}
 
