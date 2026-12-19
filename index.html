@@ -95,10 +95,10 @@ h1 .l2{color:var(--pink2)}
 
   <section class="card step" id="greet">
     <div class="wave">♡</div>
-    <h2>สวัสดี ยินดีที่ได้เจอนะ</h2>
+    <h2>ก่อนเข้าร่วมช่วยใส่หูฟังเพื่อเริ่มเล่นคั้บ</h2>
     <p class="sub">ก่อนเริ่ม ขอรู้จักเธอหน่อยนะ</p>
-    <label class="field"><span>ชื่อ</span><input id="inName" type="text" maxlength="30" autocomplete="given-name" placeholder="ชื่อเล่นของเธอ"></label>
-    <label class="field"><span>contact</span><input id="inContact" type="text" maxlength="60" autocomplete="off" placeholder="facebook / IG"></label>
+    <label class="field"><span>ชื่อ</span><input id="inName" type="text" maxlength="30" autocomplete="given-name" placeholder=""></label>
+    <label class="field"><span>contact</span><input id="inContact" type="text" maxlength="60" autocomplete="off" placeholder="facebook / ig"></label>
     <p class="err" id="err"></p>
     <button class="choice yes" id="goStory">ถัดไป ♡</button>
   </section>
@@ -178,7 +178,8 @@ $("inContact").addEventListener("keydown",e=>{if(e.key==="Enter")$("goStory").cl
 /* เรื่องเล่า: แก้ข้อความได้ตรงนี้ ({name} คือชื่อที่กรอก) */
 const story=[
   "{name} เรามีเรื่องอยากเล่าให้ฟังนิดนึงนะ",
-  "กูนึกแล้วว่าต้องอ่าน"
+  "กูนึกแล้วว่าต้องอ่าน",
+  "
 ];
 let si=0;
 function renderStory(){
